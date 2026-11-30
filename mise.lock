@@ -140,6 +140,7 @@ url_api = "https://api.github.com/repos/jonwiggins/xmloxide/releases/assets/5067
 version = "0.29.0"
 backend = "aqua:owenlamont/ryl"
 specifiers = ["0.29.0"]
+unsupported_platforms = ["macos-x64"]
 
 [tools."aqua:owenlamont/ryl"."platforms.linux-arm64"]
 checksum = "sha256:46ec5176e24ddcfca8583daef642f5c22fddc93919dce63e59883941e4e72974"
@@ -275,6 +276,7 @@ provenance = "github-attestations"
 version = "2.0.0"
 backend = "aqua:google/google-java-format"
 specifiers = ["2.0.0"]
+unsupported_platforms = ["macos-x64"]
 
 [tools.google-java-format."platforms.linux-arm64"]
 checksum = "sha256:3193ae2e3a32634a45effc9f575005e7adf202699ab4d9d6488ff1a715588d10"
