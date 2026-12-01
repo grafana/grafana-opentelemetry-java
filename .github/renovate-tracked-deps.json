@@ -138,6 +138,7 @@
         "com.google.protobuf:protobuf-java-util",
         "com.squareup.okhttp3:okhttp",
         "io.opentelemetry.proto:opentelemetry-proto",
+        "io.micrometer:micrometer-tracing-bridge-otel",
         "org.awaitility:awaitility",
         "org.testcontainers:testcontainers"
       ]

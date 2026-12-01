@@ -9,6 +9,7 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.awaitility.Awaitility.await;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.protobuf.InvalidProtocolBufferException;
 import com.google.protobuf.util.JsonFormat;
@@ -19,6 +20,7 @@ import io.opentelemetry.proto.logs.v1.LogRecord;
 import io.opentelemetry.proto.metrics.v1.Metric;
 import io.opentelemetry.proto.trace.v1.Span;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
@@ -257,6 +259,33 @@ public abstract class SmokeTest {
           return builder.build();
         })
         .collect(Collectors.toList());
+  }
+
+  protected void assertNoTelemetryFor(Duration observationPeriod)
+      throws IOException, InterruptedException {
+    long deadline = System.nanoTime() + observationPeriod.toNanos();
+    do {
+      assertEmptyBackendSignal("traces");
+      assertEmptyBackendSignal("metrics");
+      assertEmptyBackendSignal("logs");
+      TimeUnit.MILLISECONDS.sleep(250);
+    } while (System.nanoTime() < deadline);
+  }
+
+  private static void assertEmptyBackendSignal(String signal) throws IOException {
+    Request request =
+        new Request.Builder()
+            .url(String.format("http://localhost:%d/get-%s", backend.getMappedPort(8080), signal))
+            .build();
+    String content = makeCall(request);
+    try {
+      JsonNode response = OBJECT_MAPPER.readTree(content);
+      if (!response.isArray() || response.size() != 0) {
+        throw new AssertionError("Unexpected OTLP " + signal + " received: " + content);
+      }
+    } catch (JsonProcessingException e) {
+      throw new AssertionError("Invalid OTLP " + signal + " response: " + content, e);
+    }
   }
 
   private String waitForContent(String signal) throws InterruptedException {
