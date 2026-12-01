@@ -9,14 +9,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.instrument.Instrumentation;
-import java.lang.reflect.Proxy;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.jar.Attributes;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
@@ -64,6 +61,22 @@ class MicrometerBridgeAgentTest {
   }
 
   @Test
+  void skipsAgentForBridgeOnManifestClasspath() throws Exception {
+    Path appJar = createManifestClasspathJar();
+    Path bridgeJar =
+        appJar.resolveSibling(findClasspathJar("micrometer-tracing-bridge-otel-").getFileName());
+    try {
+      String output = runProbe(appJar);
+
+      assertThat(output).contains(SKIP_MESSAGE, "PROBE_APP_MAIN_REACHED");
+      assertThat(output).doesNotContain(VERSION_LOG);
+    } finally {
+      Files.deleteIfExists(bridgeJar);
+      Files.deleteIfExists(appJar.getParent());
+    }
+  }
+
+  @Test
   void startsAgentForMicrometerMetricsWithoutTracingBridge() throws Exception {
     String output = runProbeWithClasspath(classpathWithoutBridge());
 
@@ -73,39 +86,18 @@ class MicrometerBridgeAgentTest {
 
   @Test
   void dynamicAttachSkipsWhenBridgeClassIsAlreadyLoaded() throws Exception {
-    String originalClasspath = System.getProperty("java.class.path");
-    System.setProperty("java.class.path", classpathWithoutBridge());
-    try {
-      Class<?> bridgeClass =
-          Class.forName(
-              "io.micrometer.tracing.otel.bridge.OtelTracer",
-              false,
-              ClassLoader.getSystemClassLoader());
-      AtomicBoolean delegated = new AtomicBoolean();
+    String output = runDynamicAttachProbe("loaded");
 
-      MicrometerBridgeAgent.agentmain(
-          instrumentationWithLoadedClasses(bridgeClass), () -> delegated.set(true));
-
-      assertThat(delegated).isFalse();
-    } finally {
-      System.setProperty("java.class.path", originalClasspath);
-    }
+    assertThat(output).contains(SKIP_MESSAGE, "ATTACH_PROBE_MAIN_REACHED");
+    assertThat(output).doesNotContain("UPSTREAM_DELEGATED");
   }
 
   @Test
-  void dynamicAttachDelegatesWhenBridgeIsNotPresent() {
-    String originalClasspath = System.getProperty("java.class.path");
-    System.setProperty("java.class.path", classpathWithoutBridge());
-    try {
-      AtomicBoolean delegated = new AtomicBoolean();
+  void dynamicAttachDelegatesWhenBridgeIsNotPresent() throws Exception {
+    String output = runDynamicAttachProbe("delegate");
 
-      MicrometerBridgeAgent.agentmain(
-          instrumentationWithLoadedClasses(), () -> delegated.set(true));
-
-      assertThat(delegated).isTrue();
-    } finally {
-      System.setProperty("java.class.path", originalClasspath);
-    }
+    assertThat(output).contains("UPSTREAM_DELEGATED", "ATTACH_PROBE_MAIN_REACHED");
+    assertThat(output).doesNotContain(SKIP_MESSAGE);
   }
 
   private String runProbe(Path bootJar) throws Exception {
@@ -117,11 +109,22 @@ class MicrometerBridgeAgentTest {
   }
 
   private String runProbe(String[] appArguments, Path fixture) throws Exception {
+    return runProbe(appArguments, fixture, true);
+  }
+
+  private String runProbeWithoutAgent(String[] appArguments) throws Exception {
+    return runProbe(appArguments, null, false);
+  }
+
+  private String runProbe(String[] appArguments, Path fixture, boolean attachAgentAtStartup)
+      throws Exception {
     Path outputFile = Files.createTempFile("grafana-agent-startup-test", ".log");
     try {
       List<String> command = new ArrayList<>();
       command.add(Paths.get(System.getProperty("java.home"), "bin", "java").toString());
-      command.add("-javaagent:" + agentJar.toAbsolutePath());
+      if (attachAgentAtStartup) {
+        command.add("-javaagent:" + agentJar.toAbsolutePath());
+      }
       command.add("-Dotel.traces.exporter=none");
       command.add("-Dotel.metrics.exporter=none");
       command.add("-Dotel.logs.exporter=none");
@@ -179,6 +182,22 @@ class MicrometerBridgeAgentTest {
     return bootJar;
   }
 
+  private Path createManifestClasspathJar() throws IOException {
+    Path directory = Files.createTempDirectory("micrometer-manifest-classpath-fixture");
+    Path bridgeJar = findClasspathJar("micrometer-tracing-bridge-otel-");
+    Files.copy(bridgeJar, directory.resolve(bridgeJar.getFileName()));
+
+    Manifest manifest = new Manifest();
+    manifest.getMainAttributes().put(Attributes.Name.MANIFEST_VERSION, "1.0");
+    manifest.getMainAttributes().putValue("Main-Class", PROBE_MAIN);
+    manifest.getMainAttributes().putValue("Class-Path", bridgeJar.getFileName().toString());
+    Path appJar = directory.resolve("manifest-classpath-app.jar");
+    try (JarOutputStream output = new JarOutputStream(Files.newOutputStream(appJar), manifest)) {
+      addBytes(output, PROBE_CLASS_ENTRY, readProbeClass());
+    }
+    return appJar;
+  }
+
   private static void addNestedJar(JarOutputStream output, Path jar, String entryName)
       throws IOException {
     addStoredBytes(output, "BOOT-INF/lib/" + entryName, Files.readAllBytes(jar));
@@ -199,17 +218,15 @@ class MicrometerBridgeAgentTest {
     return String.join(java.io.File.pathSeparator, entries);
   }
 
-  private static Instrumentation instrumentationWithLoadedClasses(Class<?>... loadedClasses) {
-    return (Instrumentation)
-        Proxy.newProxyInstance(
-            MicrometerBridgeAgentTest.class.getClassLoader(),
-            new Class<?>[] {Instrumentation.class},
-            (proxy, method, args) -> {
-              if (method.getName().equals("getAllLoadedClasses")) {
-                return loadedClasses;
-              }
-              return null;
-            });
+  private String runDynamicAttachProbe(String mode) throws Exception {
+    return runProbeWithoutAgent(
+        new String[] {
+          "-cp",
+          agentJar.toAbsolutePath() + java.io.File.pathSeparator + classpathWithoutBridge(),
+          DynamicAttachProbe.class.getName(),
+          mode,
+          findClasspathJar("micrometer-tracing-bridge-otel-").toAbsolutePath().toString()
+        });
   }
 
   private static void addBootLoader(JarOutputStream output) throws IOException {

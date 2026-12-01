@@ -69,7 +69,8 @@ public final class MicrometerBridgeAgent {
   }
 
   private static boolean isBridgeOnApplicationClasspath() {
-    return containsBridge(
+    return ClassLoader.getSystemResource(BRIDGE_CLASS) != null
+        || containsBridge(
             System.getProperty("java.class.path", "")
                 + File.pathSeparator
                 + System.getProperty("jdk.module.path", ""))

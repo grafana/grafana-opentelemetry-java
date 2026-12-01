@@ -60,12 +60,13 @@ Agent](https://grafana.com/docs/opentelemetry/instrument/grafana-java/).
 At agent startup or dynamic attach, this distribution checks for
 `io.micrometer:micrometer-tracing-bridge-otel` and skips initialization of the
 Java agent when that bridge is present. The check recognizes the bridge class
-on the application classpath, among already-loaded classes when attached, and
-in standard Spring Boot executable JAR dependencies. It is based on dependency
-presence, not whether Micrometer tracing is active; an unused bridge dependency
-also prevents this agent from starting. This disables this agent's telemetry
-for the process and does not configure or export Micrometer traces. Renamed
-nested dependency JARs are not detected.
+on the application classpath (including manifest `Class-Path` entries), among
+already-loaded classes when attached, and in standard Spring Boot executable
+JAR dependencies. It is based on dependency presence, not whether Micrometer
+tracing is active; an unused bridge dependency also prevents this agent from
+starting. This disables this agent's telemetry for the process and does not
+configure or export Micrometer traces. Renamed nested dependency JARs are not
+detected.
 
 ### Migrating to OpenTelemetry Instrumentation for Java
 
