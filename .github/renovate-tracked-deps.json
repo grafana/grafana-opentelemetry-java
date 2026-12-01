@@ -65,6 +65,13 @@
         "us-docker.pkg.dev/grafanalabs-global/docker-grafana-opentelemetry-java-prod/grafana-opentelemetry-java"
       ]
     },
+    "agent/build.gradle": {
+      "gradle": [
+        "io.micrometer:micrometer-core",
+        "io.micrometer:micrometer-tracing-bridge-otel",
+        "org.springframework.boot:spring-boot-loader"
+      ]
+    },
     "build.gradle": {
       "gradle": [
         "com.google.auto.service:auto-service",
