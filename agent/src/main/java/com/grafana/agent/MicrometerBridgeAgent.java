@@ -18,6 +18,7 @@ import java.util.Enumeration;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.jar.JarInputStream;
+import java.util.jar.Manifest;
 
 /** Starts the upstream agent unless the application includes Micrometer's OTel tracing bridge. */
 public final class MicrometerBridgeAgent {
@@ -37,11 +38,15 @@ public final class MicrometerBridgeAgent {
   }
 
   public static void agentmain(String agentArgs, Instrumentation instrumentation) {
+    agentmain(instrumentation, () -> OpenTelemetryAgent.agentmain(agentArgs, instrumentation));
+  }
+
+  static void agentmain(Instrumentation instrumentation, Runnable upstreamAgentMain) {
     if (shouldSkip(instrumentation, true)) {
       System.err.println(SKIP_MESSAGE);
       return;
     }
-    OpenTelemetryAgent.agentmain(agentArgs, instrumentation);
+    upstreamAgentMain.run();
   }
 
   private static boolean shouldSkip(Instrumentation instrumentation, boolean checkLoadedClasses) {
@@ -122,6 +127,9 @@ public final class MicrometerBridgeAgent {
           || jar.getJarEntry("WEB-INF/classes/" + BRIDGE_CLASS) != null) {
         return true;
       }
+      if (!hasSpringBootNestedLibraries(jar)) {
+        return false;
+      }
       Enumeration<JarEntry> entries = jar.entries();
       while (entries.hasMoreElements()) {
         JarEntry entry = entries.nextElement();
@@ -144,6 +152,20 @@ public final class MicrometerBridgeAgent {
       // A malformed or unreadable classpath entry cannot be used as evidence of the bridge.
     }
     return false;
+  }
+
+  private static boolean hasSpringBootNestedLibraries(JarFile jar) throws IOException {
+    if (jar.getJarEntry("BOOT-INF/lib/") != null
+        || jar.getJarEntry("WEB-INF/lib/") != null
+        || jar.getJarEntry("WEB-INF/lib-provided/") != null) {
+      return true;
+    }
+    Manifest manifest = jar.getManifest();
+    if (manifest == null) {
+      return false;
+    }
+    String mainClass = manifest.getMainAttributes().getValue("Main-Class");
+    return mainClass != null && mainClass.startsWith("org.springframework.boot.loader.");
   }
 
   private static boolean isBridgeJarName(String name) {

@@ -9,11 +9,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.instrument.Instrumentation;
+import java.lang.reflect.Proxy;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.jar.Attributes;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
@@ -66,6 +69,43 @@ class MicrometerBridgeAgentTest {
 
     assertThat(output).contains(VERSION_LOG, "PROBE_APP_MAIN_REACHED");
     assertThat(output).doesNotContain(SKIP_MESSAGE);
+  }
+
+  @Test
+  void dynamicAttachSkipsWhenBridgeClassIsAlreadyLoaded() throws Exception {
+    String originalClasspath = System.getProperty("java.class.path");
+    System.setProperty("java.class.path", classpathWithoutBridge());
+    try {
+      Class<?> bridgeClass =
+          Class.forName(
+              "io.micrometer.tracing.otel.bridge.OtelTracer",
+              false,
+              ClassLoader.getSystemClassLoader());
+      AtomicBoolean delegated = new AtomicBoolean();
+
+      MicrometerBridgeAgent.agentmain(
+          instrumentationWithLoadedClasses(bridgeClass), () -> delegated.set(true));
+
+      assertThat(delegated).isFalse();
+    } finally {
+      System.setProperty("java.class.path", originalClasspath);
+    }
+  }
+
+  @Test
+  void dynamicAttachDelegatesWhenBridgeIsNotPresent() {
+    String originalClasspath = System.getProperty("java.class.path");
+    System.setProperty("java.class.path", classpathWithoutBridge());
+    try {
+      AtomicBoolean delegated = new AtomicBoolean();
+
+      MicrometerBridgeAgent.agentmain(
+          instrumentationWithLoadedClasses(), () -> delegated.set(true));
+
+      assertThat(delegated).isTrue();
+    } finally {
+      System.setProperty("java.class.path", originalClasspath);
+    }
   }
 
   private String runProbe(Path bootJar) throws Exception {
@@ -157,6 +197,19 @@ class MicrometerBridgeAgentTest {
       }
     }
     return String.join(java.io.File.pathSeparator, entries);
+  }
+
+  private static Instrumentation instrumentationWithLoadedClasses(Class<?>... loadedClasses) {
+    return (Instrumentation)
+        Proxy.newProxyInstance(
+            MicrometerBridgeAgentTest.class.getClassLoader(),
+            new Class<?>[] {Instrumentation.class},
+            (proxy, method, args) -> {
+              if (method.getName().equals("getAllLoadedClasses")) {
+                return loadedClasses;
+              }
+              return null;
+            });
   }
 
   private static void addBootLoader(JarOutputStream output) throws IOException {
