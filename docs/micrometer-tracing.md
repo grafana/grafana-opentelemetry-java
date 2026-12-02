@@ -37,9 +37,8 @@ own SDK initialization. Before returning from `premain`, it maps selected
 standard OTLP trace exporter environment variables to Spring Boot system
 properties. The application still owns and starts its Micrometer/OpenTelemetry
 SDK and exporter; the agent does not instantiate another SDK. This is a
-compatibility mapping for Spring Boot applications, not an Alloy-specific
-integration: the mapper cannot identify which process or collector supplied
-the standard `OTEL_*` variables.
+compatibility mapping for Spring Boot applications. The mapper reads standard
+OTLP environment variables without assuming their source.
 
 The mapping is automatic when the bridge is detected; there is no opt-in flag.
 When a standard OTLP endpoint is supplied, it takes precedence over the
@@ -61,8 +60,8 @@ and its linked documentation for version-specific behavior.
 - `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` takes precedence over
   `OTEL_EXPORTER_OTLP_ENDPOINT`. The signal-specific URL is used as-is. The
   generic endpoint is treated as an HTTP base URL and `/v1/traces` is appended
-  to its existing path. These are standard OpenTelemetry variable names; the
-  mapping does not depend on Alloy being their source.
+  to its existing path. The mapper reads these standard OpenTelemetry variable
+  names without assuming their source.
 - `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` takes precedence over
   `OTEL_EXPORTER_OTLP_PROTOCOL`. The mapper currently recognizes
   `http/protobuf` (mapped to Spring's `http` transport) and `grpc` (mapped to
