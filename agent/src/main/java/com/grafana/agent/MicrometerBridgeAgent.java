@@ -31,6 +31,11 @@ public final class MicrometerBridgeAgent {
 
   public static void premain(String agentArgs, Instrumentation instrumentation) {
     if (shouldSkip(instrumentation, false)) {
+      try {
+        SpringBootOtlpConfiguration.applyAlloyConfiguration();
+      } catch (RuntimeException ignored) {
+        // Optional config mapping must not prevent the application from starting.
+      }
       System.err.println(SKIP_MESSAGE);
       return;
     }

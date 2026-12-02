@@ -4,6 +4,9 @@ plugins {
 
 dependencies {
   testImplementation(project(":custom"))
+  testImplementation(platform("org.springframework.boot:spring-boot-dependencies:3.5.6"))
+  testImplementation("org.springframework.boot:spring-boot-starter-actuator")
+  testImplementation("org.springframework.boot:spring-boot-starter-web")
   testImplementation("org.testcontainers:testcontainers:2.0.5")
   testImplementation("com.fasterxml.jackson.core:jackson-databind:2.23.0")
   testImplementation("com.google.protobuf:protobuf-java-util:4.36.2")
@@ -12,6 +15,7 @@ dependencies {
   testImplementation("io.opentelemetry:opentelemetry-api")
   testImplementation("io.opentelemetry.semconv:opentelemetry-semconv")
   testImplementation("io.micrometer:micrometer-tracing-bridge-otel:1.5.4")
+  testImplementation("io.opentelemetry:opentelemetry-exporter-otlp")
   testImplementation("ch.qos.logback:logback-classic:1.6.8")
   testImplementation("org.awaitility:awaitility:4.4.0")
 }
