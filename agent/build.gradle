@@ -34,7 +34,7 @@ dependencies {
   compileOnly("io.opentelemetry.javaagent:opentelemetry-javaagent:${versions.opentelemetryJavaagent}")
   javaagentLibs(project(":custom"))
 
-  testImplementation("org.springframework.boot:spring-boot-loader:3.5.6")
+  testImplementation("org.springframework.boot:spring-boot-loader:3.5.16")
   testImplementation("io.micrometer:micrometer-core:1.15.4")
   testImplementation("io.micrometer:micrometer-tracing-bridge-otel:1.5.4")
 
