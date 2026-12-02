@@ -4,6 +4,19 @@
 > request; it is not yet a released feature. The end-to-end export proof uses
 > Spring Boot 3.5.6 only.
 
+## Why this matters when a Java agent is injected
+
+Some applications already use Micrometer Tracing when their platform
+automatically injects a Java agent—for example, an OpenTelemetry Operator or
+another injector can add the agent, with a Collector receiving exported
+telemetry. The goal is for those applications to keep producing coherent,
+exported Micrometer traces. Starting a second SDK can create competing SDK and
+trace-context ownership; simply skipping the injected agent can leave older
+Spring Boot applications ignoring the standard OTLP settings supplied by that
+injection workflow. This mapping lets the app-owned Micrometer SDK remain the
+tracing owner while using those export settings. It does not add application
+instrumentation or promise to fix every propagation issue.
+
 ## Why this compatibility mapping exists
 
 Spring Boot 3.5.6 builds its Micrometer OTLP trace exporter from Boot's own
