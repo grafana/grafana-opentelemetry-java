@@ -50,14 +50,14 @@ class MicrometerExportPropagationSmokeTest {
   private final OkHttpClient httpClient = new OkHttpClient();
 
   @Test
-  void genericAlloyEndpointOverridesApplicationEndpointAndExportsRootTrace() throws Exception {
+  void genericOtlpEndpointOverridesApplicationEndpointAndExportsRootTrace() throws Exception {
     try (OtlpHttpReceiver receiver = new OtlpHttpReceiver()) {
-      Map<String, String> alloy =
+      Map<String, String> otlpEnvironment =
           Map.of(
-              "OTEL_EXPORTER_OTLP_ENDPOINT", receiver.baseUrl("/alloy/base/"),
+              "OTEL_EXPORTER_OTLP_ENDPOINT", receiver.baseUrl("/collector/base/"),
               "OTEL_EXPORTER_OTLP_PROTOCOL", "http/protobuf",
-              "OTEL_EXPORTER_OTLP_HEADERS", "x-smoke-tenant=alloy%20tenant");
-      TracePair pair = startPair(alloy);
+              "OTEL_EXPORTER_OTLP_HEADERS", "x-smoke-tenant=smoke%20tenant");
+      TracePair pair = startPair(otlpEnvironment);
       try {
         String response = call(pair.appA.url("/call"), null);
         assertThat(response).isEqualTo("child-ok");
@@ -76,8 +76,8 @@ class MicrometerExportPropagationSmokeTest {
               assertThat(chain.child.getParentSpanId()).isEqualTo(chain.client.getSpanId());
               assertThat(chain.root.getTraceId()).isEqualTo(chain.client.getTraceId());
               assertThat(chain.root.getTraceId()).isEqualTo(chain.child.getTraceId());
-              assertThat(receiver.paths()).containsOnly("/alloy/base/v1/traces");
-              assertThat(receiver.headerValues("x-smoke-tenant")).containsOnly("alloy tenant");
+              assertThat(receiver.paths()).containsOnly("/collector/base/v1/traces");
+              assertThat(receiver.headerValues("x-smoke-tenant")).containsOnly("smoke tenant");
             });
       } finally {
         pair.close();
@@ -86,18 +86,18 @@ class MicrometerExportPropagationSmokeTest {
   }
 
   @Test
-  void tracesSpecificAlloyEndpointAndHeadersOverrideGenericValuesAndPreserveRemoteParent()
+  void tracesSpecificOtlpEndpointAndHeadersOverrideGenericValuesAndPreserveRemoteParent()
       throws Exception {
     try (OtlpHttpReceiver receiver = new OtlpHttpReceiver()) {
-      Map<String, String> alloy =
+      Map<String, String> otlpEnvironment =
           Map.of(
               "OTEL_EXPORTER_OTLP_ENDPOINT", "http://127.0.0.1:1/wrong-generic-endpoint",
-              "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", receiver.baseUrl("/alloy/traces"),
+              "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", receiver.baseUrl("/collector/traces"),
               "OTEL_EXPORTER_OTLP_PROTOCOL", "grpc",
               "OTEL_EXPORTER_OTLP_TRACES_PROTOCOL", "http/protobuf",
               "OTEL_EXPORTER_OTLP_HEADERS", "x-generic=must-not-be-sent",
               "OTEL_EXPORTER_OTLP_TRACES_HEADERS", "Authorization=Bearer%20smoke%2Ctoken");
-      TracePair pair = startPair(alloy);
+      TracePair pair = startPair(otlpEnvironment);
       try {
         String incomingTraceId = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
         String incomingParentId = "bbbbbbbbbbbbbbbb";
@@ -116,7 +116,7 @@ class MicrometerExportPropagationSmokeTest {
               assertThat(chain.child.getParentSpanId()).isEqualTo(chain.client.getSpanId());
               assertThat(chain.root.getTraceId()).isEqualTo(chain.client.getTraceId());
               assertThat(chain.root.getTraceId()).isEqualTo(chain.child.getTraceId());
-              assertThat(receiver.paths()).containsOnly("/alloy/traces");
+              assertThat(receiver.paths()).containsOnly("/collector/traces");
               assertThat(receiver.headerValues("authorization")).containsOnly("Bearer smoke,token");
               assertThat(receiver.headerValues("x-generic")).isEmpty();
             });
@@ -127,9 +127,9 @@ class MicrometerExportPropagationSmokeTest {
   }
 
   @Test
-  void leavesApplicationEndpointAloneWhenAlloyDoesNotInjectAnEndpoint() throws Exception {
+  void leavesApplicationEndpointAloneWhenNoOtlpEndpointIsSupplied() throws Exception {
     ChildApp app =
-        ChildApp.start("app-no-alloy-endpoint", freePort(), "http://127.0.0.1:1", Map.of());
+        ChildApp.start("app-no-otlp-endpoint", freePort(), "http://127.0.0.1:1", Map.of());
     try {
       app.awaitReady();
       assertThat(call(app.url("/config"), null))
@@ -140,14 +140,14 @@ class MicrometerExportPropagationSmokeTest {
     }
   }
 
-  private TracePair startPair(Map<String, String> alloy) throws Exception {
+  private TracePair startPair(Map<String, String> otlpEnvironment) throws Exception {
     int portB = freePort();
     int portA = freePort();
     ChildApp appB = null;
     ChildApp appA = null;
     try {
-      appB = ChildApp.start("app-b", portB, "http://127.0.0.1:" + portA, alloy);
-      appA = ChildApp.start("app-a", portA, "http://127.0.0.1:" + portB, alloy);
+      appB = ChildApp.start("app-b", portB, "http://127.0.0.1:" + portA, otlpEnvironment);
+      appA = ChildApp.start("app-a", portA, "http://127.0.0.1:" + portB, otlpEnvironment);
       appB.awaitReady();
       appA.awaitReady();
       return new TracePair(appA, appB);
@@ -239,7 +239,7 @@ class MicrometerExportPropagationSmokeTest {
     }
 
     static ChildApp start(
-        String serviceName, int port, String peerUrl, Map<String, String> alloyEnvironment)
+        String serviceName, int port, String peerUrl, Map<String, String> otlpEnvironment)
         throws IOException {
       List<String> command = new ArrayList<>();
       command.add(Paths.get(System.getProperty("java.home"), "bin", "java").toString());
@@ -258,7 +258,7 @@ class MicrometerExportPropagationSmokeTest {
       ProcessBuilder processBuilder = new ProcessBuilder(command).redirectErrorStream(true);
       Map<String, String> environment = processBuilder.environment();
       environment.keySet().removeIf(key -> key.startsWith("OTEL_"));
-      environment.putAll(alloyEnvironment);
+      environment.putAll(otlpEnvironment);
       Process process = processBuilder.start();
       return new ChildApp(process);
     }
