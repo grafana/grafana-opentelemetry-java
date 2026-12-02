@@ -31,7 +31,12 @@ configurations {
 }
 
 dependencies {
+  compileOnly("io.opentelemetry.javaagent:opentelemetry-javaagent:${versions.opentelemetryJavaagent}")
   javaagentLibs(project(":custom"))
+
+  testImplementation("org.springframework.boot:spring-boot-loader:3.5.6")
+  testImplementation("io.micrometer:micrometer-core:1.15.4")
+  testImplementation("io.micrometer:micrometer-tracing-bridge-otel:1.5.4")
 
   upstreamAgent("io.opentelemetry.javaagent:opentelemetry-javaagent:${versions.opentelemetryJavaagent}")
   upstreamSbom("io.opentelemetry.javaagent:opentelemetry-javaagent:${versions.opentelemetryJavaagent}:spdx@json")
@@ -57,6 +62,13 @@ CopySpec isolateClasses(Iterable<File> jars) {
 tasks {
   jar {
     enabled = false
+  }
+
+  test {
+    dependsOn(shadowJar)
+    doFirst {
+      systemProperty("grafana.javaagent.path", shadowJar.archiveFile.get().asFile.absolutePath)
+    }
   }
 
   processResources {
@@ -135,8 +147,8 @@ tasks {
     archiveFileName = "grafana-opentelemetry-java.jar"
     manifest {
       attributes.put("Main-Class", "io.opentelemetry.javaagent.OpenTelemetryAgent")
-      attributes.put("Agent-Class", "io.opentelemetry.javaagent.OpenTelemetryAgent")
-      attributes.put("Premain-Class", "io.opentelemetry.javaagent.OpenTelemetryAgent")
+      attributes.put("Agent-Class", "com.grafana.agent.MicrometerBridgeAgent")
+      attributes.put("Premain-Class", "com.grafana.agent.MicrometerBridgeAgent")
       attributes.put("Can-Redefine-Classes", "true")
       attributes.put("Can-Retransform-Classes", "true")
       attributes.put("Implementation-Vendor", "Grafana Labs")
