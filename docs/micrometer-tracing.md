@@ -6,7 +6,7 @@
 ## Why this matters when a Java agent is injected
 
 Some applications already use Micrometer Tracing when their platform
-automatically injects a Java agent—for example, an OpenTelemetry Operator or
+automatically injects a Java agent - for example, an OpenTelemetry Operator or
 another injector can add the agent, with a Collector receiving exported
 telemetry. The goal is for those applications to keep producing coherent,
 exported Micrometer traces. Starting a second SDK can create competing SDK and
@@ -50,8 +50,8 @@ application.
 
 Spring Boot 4.1 release notes announce support for “most” OpenTelemetry
 environment variables and link to a complete supported-variable list. This
-mapping is not assumed to be needed or compatible with Boot 4.1; that release
-has not been tested here. See [Spring Boot 4.1 release notes: Environment
+mapping is not assumed to be needed or compatible with Boot 4.1. See [Spring
+Boot 4.1 release notes: Environment
 Variables](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.1-Release-Notes#environment-variables)
 and its linked documentation for version-specific behavior.
 
@@ -106,22 +106,4 @@ system properties. A conflicting
 `--management.otlp.tracing.endpoint` argument or
 `management.otlp.tracing.endpoint` in `SPRING_APPLICATION_JSON` can therefore
 still win over the mapped endpoint. Remove such a conflict if the supplied
-standard OTLP endpoint is to take precedence. gRPC translation is implemented
-but the smoke proof below exercises HTTP/protobuf only.
-
-## Local smoke proof
-
-Run the focused experiment with:
-
-```shell
-SMOKE_TEST_JAVA_VERSION=21 ./gradlew :smoke-tests:test --tests '*MicrometerExportPropagationSmokeTest'
-```
-
-The environment variable opens the smoke-test task's documented gate; it does
-not select the child-JVM runtime. The fixture launches two real Spring Boot
-3.5.6 JVMs and an in-process OTLP HTTP/protobuf receiver. It verifies endpoint
-override and path handling, a Micrometer-exported A-server → A-client → B-server
-trace with correct parentage, both without incoming context and with a known
-`traceparent`, and preservation of the app endpoint when no standard OTLP
-endpoint is supplied. The local run used Temurin 25.0.5.1 for those child JVMs;
-it is not the container-based TestContainers smoke test.
+standard OTLP endpoint is to take precedence.
