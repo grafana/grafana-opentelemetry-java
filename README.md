@@ -65,9 +65,10 @@ already-loaded classes when attached, and in standard Spring Boot executable
 JAR dependencies. It is based on dependency presence, not whether Micrometer
 tracing is active; an unused bridge dependency also prevents this agent from
 starting. This disables this agent's SDK; the application owns its Micrometer
-SDK. A local Alloy-to-Spring Boot export-configuration experiment is described
-in [Micrometer tracing with Alloy](docs/micrometer-tracing.md). Renamed nested
-dependency JARs are not detected.
+SDK. A proposed Spring Boot compatibility mapping for standard OTLP exporter
+environment variables is described in [OpenTelemetry export configuration for
+Spring Boot](docs/micrometer-tracing.md). Renamed nested dependency JARs are not
+detected.
 
 ### Migrating to OpenTelemetry Instrumentation for Java
 
