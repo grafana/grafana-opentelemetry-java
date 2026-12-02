@@ -1,8 +1,7 @@
 # OpenTelemetry export configuration compatibility for Spring Boot
 
-> **Proposed compatibility support:** This describes behavior in the open pull
-> request; it is not yet a released feature. The end-to-end export proof uses
-> Spring Boot 3.5.6 only.
+> This describes the Spring Boot compatibility mapping. The end-to-end export
+> proof uses Spring Boot 3.5.6 only.
 
 ## Why this matters when a Java agent is injected
 
@@ -65,12 +64,11 @@ and its linked documentation for version-specific behavior.
   to its existing path. These are standard OpenTelemetry variable names; the
   mapping does not depend on Alloy being their source.
 - `OTEL_EXPORTER_OTLP_TRACES_PROTOCOL` takes precedence over
-  `OTEL_EXPORTER_OTLP_PROTOCOL`. `http/protobuf` maps to Spring's `http`
-  transport; `grpc` maps to `grpc` and is not given an HTTP path suffix. With
-  no protocol variable, the mapper leaves Spring's transport setting unchanged;
-  generic endpoints still get the HTTP `/v1/traces` suffix. Supply a protocol
-  when the existing app transport is gRPC. Unsupported values, including
-  `http/json`, skip the entire mapping.
+  `OTEL_EXPORTER_OTLP_PROTOCOL`. The mapper currently recognizes
+  `http/protobuf` (mapped to Spring's `http` transport) and `grpc` (mapped to
+  `grpc`, without an HTTP path suffix). With no protocol variable, the mapper
+  leaves Spring's transport setting unchanged; generic endpoints still get the
+  HTTP `/v1/traces` suffix. Other supplied protocol values skip the mapping.
 - Non-empty `OTEL_EXPORTER_OTLP_TRACES_HEADERS` takes precedence over
   `OTEL_EXPORTER_OTLP_HEADERS`. The selected comma-separated, URL-encoded
   headers become Spring map properties such as

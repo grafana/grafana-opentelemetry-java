@@ -8,7 +8,7 @@ package com.grafana.agent;
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 
-/** Maps Alloy-provided OTLP trace settings to Spring Boot's Micrometer tracing properties. */
+/** Maps standard OTLP trace exporter environment variables to Spring Boot Micrometer properties. */
 final class SpringBootOtlpConfiguration {
 
   private static final String TRACES_ENDPOINT = "OTEL_EXPORTER_OTLP_TRACES_ENDPOINT";
@@ -24,10 +24,12 @@ final class SpringBootOtlpConfiguration {
 
   private SpringBootOtlpConfiguration() {}
 
-  static void applyAlloyConfiguration() {
+  static void applyStandardOtlpTraceEnvironmentVariables() {
     String protocol = firstNonEmpty(TRACES_PROTOCOL, GENERIC_PROTOCOL);
-    if (protocol != null && !protocol.equals("grpc") && !protocol.equals("http/protobuf")) {
-      // Spring Boot's Micrometer OTLP exporter does not support OTLP/HTTP JSON.
+    boolean grpc = "grpc".equals(protocol);
+    boolean httpProtobuf = "http/protobuf".equals(protocol);
+    if (protocol != null && !grpc && !httpProtobuf) {
+      // This mapping accepts OTLP/HTTP protobuf and OTLP/gRPC.
       return;
     }
 
@@ -36,15 +38,11 @@ final class SpringBootOtlpConfiguration {
     if (isPresent(tracesEndpoint)) {
       System.setProperty(BOOT_ENDPOINT, tracesEndpoint);
     } else if (isPresent(genericEndpoint)) {
-      System.setProperty(
-          BOOT_ENDPOINT,
-          protocol != null && protocol.equals("grpc")
-              ? genericEndpoint
-              : appendTracesPath(genericEndpoint));
+      System.setProperty(BOOT_ENDPOINT, grpc ? genericEndpoint : appendTracesPath(genericEndpoint));
     }
 
     if (protocol != null) {
-      System.setProperty(BOOT_TRANSPORT, protocol.equals("grpc") ? "grpc" : "http");
+      System.setProperty(BOOT_TRANSPORT, grpc ? "grpc" : "http");
     }
 
     String headers = firstNonEmpty(TRACES_HEADERS, GENERIC_HEADERS);

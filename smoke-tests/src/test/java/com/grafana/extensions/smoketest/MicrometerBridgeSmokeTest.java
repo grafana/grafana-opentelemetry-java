@@ -17,7 +17,7 @@ import org.testcontainers.utility.MountableFile;
 class MicrometerBridgeSmokeTest extends SmokeTest {
 
   private static final String SKIP_MESSAGE =
-      "Micrometer OTel bridge detected; skipping agent startup";
+      "Grafana OpenTelemetry Java agent: Micrometer OTel bridge detected; skipping agent startup";
   private static final String VERSION_LOG = "Grafana OpenTelemetry Javaagent: version=";
   private static final String MICROMETER_BRIDGE_JAR =
       System.getProperty("io.opentelemetry.smoketest.micrometerBridge.jar");

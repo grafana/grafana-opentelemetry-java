@@ -25,7 +25,7 @@ import org.junit.jupiter.api.Test;
 class MicrometerBridgeAgentTest {
 
   private static final String SKIP_MESSAGE =
-      "Grafana OpenTelemetry Javaagent: Micrometer OTel bridge detected; skipping agent startup";
+      "Grafana OpenTelemetry Java agent: Micrometer OTel bridge detected; skipping agent startup";
   private static final String VERSION_LOG = "Grafana OpenTelemetry Javaagent: version=";
   private static final String PROBE_MAIN = "com.grafana.agent.StartupProbe";
   private static final String PROBE_CLASS_ENTRY = "com/grafana/agent/StartupProbe.class";

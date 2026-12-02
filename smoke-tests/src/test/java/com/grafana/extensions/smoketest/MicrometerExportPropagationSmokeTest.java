@@ -41,7 +41,7 @@ class MicrometerExportPropagationSmokeTest {
 
   private static final String APP_MAIN = MicrometerExportSmokeApplication.class.getName();
   private static final String SKIP_MESSAGE =
-      "Micrometer OTel bridge detected; skipping agent startup";
+      "Grafana OpenTelemetry Java agent: Micrometer OTel bridge detected; skipping agent startup";
   private static final String VERSION_LOG = "Grafana OpenTelemetry Javaagent: version=";
   private static final String AGENT_JAR =
       System.getProperty("io.opentelemetry.smoketest.agent.shadowJar.path");
@@ -244,7 +244,7 @@ class MicrometerExportPropagationSmokeTest {
       List<String> command = new ArrayList<>();
       command.add(Paths.get(System.getProperty("java.home"), "bin", "java").toString());
       command.add("-javaagent:" + AGENT_JAR);
-      // This app setting must lose to Alloy-provided OTLP configuration without an opt-in.
+      // This app setting must lose to supplied standard OTLP configuration without an opt-in.
       command.add("-Dmanagement.otlp.tracing.endpoint=http://127.0.0.1:1/application-configured");
       command.add("-Dserver.port=" + port);
       command.add("-Dspring.application.name=" + serviceName);

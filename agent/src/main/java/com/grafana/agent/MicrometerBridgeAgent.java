@@ -25,14 +25,14 @@ public final class MicrometerBridgeAgent {
 
   private static final String BRIDGE_CLASS = "io/micrometer/tracing/otel/bridge/OtelTracer.class";
   private static final String SKIP_MESSAGE =
-      "Grafana OpenTelemetry Javaagent: Micrometer OTel bridge detected; skipping agent startup";
+      "Grafana OpenTelemetry Java agent: Micrometer OTel bridge detected; skipping agent startup";
 
   private MicrometerBridgeAgent() {}
 
   public static void premain(String agentArgs, Instrumentation instrumentation) {
     if (shouldSkip(instrumentation, false)) {
       try {
-        SpringBootOtlpConfiguration.applyAlloyConfiguration();
+        SpringBootOtlpConfiguration.applyStandardOtlpTraceEnvironmentVariables();
       } catch (RuntimeException ignored) {
         // Optional config mapping must not prevent the application from starting.
       }
