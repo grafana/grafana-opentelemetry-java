@@ -33,8 +33,8 @@ jobs:
 
       - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
         with:
-          version: v2026.11.14
-          sha256: 6fa596291e9758106f761fea4f8e7fac6c3e7ff4714d5c0b9a76e16068db14f6
+          version: v2026.12.4
+          sha256: afd33f0ecd6682a1760541af388d3b3edb005b7b225193af87221cba0bc45128
           cache: false
 
       - name: Build
