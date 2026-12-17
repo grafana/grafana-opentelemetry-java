@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
   testImplementation(project(":custom"))
-  testImplementation(platform("org.springframework.boot:spring-boot-dependencies:3.5.16"))
+  testImplementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
   testImplementation("org.springframework.boot:spring-boot-starter-actuator")
   testImplementation("org.springframework.boot:spring-boot-starter-web")
   testImplementation("org.testcontainers:testcontainers:2.0.5")
