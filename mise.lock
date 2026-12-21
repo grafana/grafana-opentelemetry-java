@@ -144,92 +144,92 @@ url = "https://github.com/jonwiggins/xmloxide/releases/download/v0.6.0/xmllint_w
 url_api = "https://api.github.com/repos/jonwiggins/xmloxide/releases/assets/773683734"
 
 [[tools."aqua:owenlamont/ryl"]]
-version = "0.30.0"
+version = "0.30.1"
 backend = "aqua:owenlamont/ryl"
-specifiers = ["0.30.0"]
+specifiers = ["0.30.1"]
 unsupported_platforms = ["macos-x64"]
 
 [tools."aqua:owenlamont/ryl"."platforms.linux-arm64"]
-checksum = "sha256:2e4a765434d63986c858678df0573349da44abc162b7b698a4395e5b586a1e10"
-url = "https://github.com/owenlamont/ryl/releases/download/v0.30.0/ryl-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/757823621"
+checksum = "sha256:00411a1b11f04e26a6e2e4c8bfbd241a56f1ed414d08d548f72f19d7ab35accc"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.30.1/ryl-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/875045842"
 provenance = "github-attestations"
 
 [tools."aqua:owenlamont/ryl"."platforms.linux-arm64-musl"]
-checksum = "sha256:c13e61723f464e1c0fb3ccef010817d7813f96002cd411a8e797ea3cb840a60d"
-url = "https://github.com/owenlamont/ryl/releases/download/v0.30.0/ryl-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/757823624"
+checksum = "sha256:6482b5e0cd60c7d43ed809b9f2d1534f27fbae7bd569f23024d4937de9fddd08"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.30.1/ryl-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/875045836"
 provenance = "github-attestations"
 
 [tools."aqua:owenlamont/ryl"."platforms.linux-x64"]
-checksum = "sha256:37ee3c236005117886949cb413b467a9f4ec06072e2233a1727222b06e54ea3e"
-url = "https://github.com/owenlamont/ryl/releases/download/v0.30.0/ryl-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/757823693"
+checksum = "sha256:3dc46787e1b1374d7429541c198b61445ae40d5e1e730f86a07672ede28d6bce"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.30.1/ryl-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/875045931"
 provenance = "github-attestations"
 
 [tools."aqua:owenlamont/ryl"."platforms.linux-x64-musl"]
-checksum = "sha256:998a0fcad96bed7a410f82641b74febfe14f29866b16fb31497f679a3bb311dc"
-url = "https://github.com/owenlamont/ryl/releases/download/v0.30.0/ryl-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/757823698"
+checksum = "sha256:039f6a6ef6c88bbf70d09f90cc23307861d1c8ac6b55ac3ec0ad75bc878f7868"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.30.1/ryl-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/875045955"
 provenance = "github-attestations"
 
 [tools."aqua:owenlamont/ryl"."platforms.macos-arm64"]
-checksum = "sha256:d3d0010227870a6e4b2764eb26cff52efe0570508f2c52369d17eae3889575eb"
-url = "https://github.com/owenlamont/ryl/releases/download/v0.30.0/ryl-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/757823626"
+checksum = "sha256:4967162fa22171ca1218f36f30e80524574229002678b6e61654cb9a9835542e"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.30.1/ryl-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/875045837"
 provenance = "github-attestations"
 
 [tools."aqua:owenlamont/ryl"."platforms.windows-x64"]
-checksum = "sha256:4debe78d5945908c2d561230e3b60c2a960ea153e1d9684a4ecec5a8608d96c9"
-url = "https://github.com/owenlamont/ryl/releases/download/v0.30.0/ryl-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/757823676"
+checksum = "sha256:03798d44459c51fc12b0581394aea41753b9ec43dcfef0fd2b82bb65fe373d41"
+url = "https://github.com/owenlamont/ryl/releases/download/v0.30.1/ryl-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/owenlamont/ryl/releases/assets/875045926"
 provenance = "github-attestations"
 
 [[tools.biome]]
-version = "2.6.10"
+version = "2.6.11"
 backend = "aqua:biomejs/biome"
-specifiers = ["2.6.10"]
+specifiers = ["2.6.11"]
 
 [tools.biome."platforms.linux-arm64"]
-checksum = "sha256:3ffda97c1aaaf5bb7a5feb769a5ecd33abacc6bba2fd0ee78eefc97f73fdb823"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-arm64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454444"
+checksum = "sha256:d79702c12ec362865d8865a0ab4932797bb337bf3ab71377180bd7a174a0057e"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-linux-arm64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454253"
 provenance = "github-attestations"
 
 [tools.biome."platforms.linux-arm64-musl"]
-checksum = "sha256:3ffda97c1aaaf5bb7a5feb769a5ecd33abacc6bba2fd0ee78eefc97f73fdb823"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-arm64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454444"
+checksum = "sha256:d79702c12ec362865d8865a0ab4932797bb337bf3ab71377180bd7a174a0057e"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-linux-arm64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454253"
 provenance = "github-attestations"
 
 [tools.biome."platforms.linux-x64"]
-checksum = "sha256:9a81ccc455f1705939cd3220f8b5bc77cd726e2ab81cb7e9e60ecf1b1421bfc6"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-x64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454441"
+checksum = "sha256:c94c3ec02725db5bbeef2904990238f0321e8ba7c6a9f98b94f294719b0d3173"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-linux-x64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454254"
 provenance = "github-attestations"
 
 [tools.biome."platforms.linux-x64-musl"]
-checksum = "sha256:9a81ccc455f1705939cd3220f8b5bc77cd726e2ab81cb7e9e60ecf1b1421bfc6"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-linux-x64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454441"
+checksum = "sha256:c94c3ec02725db5bbeef2904990238f0321e8ba7c6a9f98b94f294719b0d3173"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-linux-x64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454254"
 provenance = "github-attestations"
 
 [tools.biome."platforms.macos-arm64"]
-checksum = "sha256:2021b7210f3c6325b815ad53b2dbc6a51cad3938780968b938e992039abe24a4"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-darwin-arm64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454446"
+checksum = "sha256:d8242c51befc5685867cf6d103455e67a54a3de203f2287887806a95352f3f2b"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-darwin-arm64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454261"
 provenance = "github-attestations"
 
 [tools.biome."platforms.macos-x64"]
-checksum = "sha256:9c30ff311ce77153e89357f8149fcdaf8241290269f727250a08a334e94d4fdc"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-darwin-x64"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454443"
+checksum = "sha256:5f0719892639cbc60736db80f904a17dfbe678ac8828400c2aa6f568cae2f8ed"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-darwin-x64"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454255"
 provenance = "github-attestations"
 
 [tools.biome."platforms.windows-x64"]
-checksum = "sha256:446814a3b7984c30b6dd97691ce5be77656f1971ca682d3d8c367d0ea09a95ff"
-url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.10/biome-win32-x64.exe"
-url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/826454439"
+checksum = "sha256:e9d5bfdb7fbcad553b1b3633b2001c6bba7d0c231c59618aaca8e749d3b7eb07"
+url = "https://github.com/biomejs/biome/releases/download/%40biomejs/biome%402.6.11/biome-win32-x64.exe"
+url_api = "https://api.github.com/repos/biomejs/biome/releases/assets/870454257"
 provenance = "github-attestations"
 
 [[tools.editorconfig-checker]]
@@ -322,50 +322,50 @@ url = "https://github.com/google/google-java-format/releases/download/v2.0.0/goo
 url_api = "https://api.github.com/repos/google/google-java-format/releases/assets/692103218"
 
 [[tools.hadolint]]
-version = "2.15.1"
+version = "2.16.1"
 backend = "aqua:hadolint/hadolint"
-specifiers = ["2.15.1"]
+specifiers = ["2.16.1"]
 
 [tools.hadolint."platforms.linux-arm64"]
-checksum = "sha256:f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546507"
+checksum = "sha256:1456de767eff1cdd566a4a2f73d600f98d9f7af7e010212de98b40a02e02802e"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529324"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.linux-arm64-musl"]
-checksum = "sha256:f6198ef8090f404dbb771abfee086eb8c48ac177f30da7fd3510aca35b344b5d"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546507"
+checksum = "sha256:1456de767eff1cdd566a4a2f73d600f98d9f7af7e010212de98b40a02e02802e"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529324"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.linux-x64"]
-checksum = "sha256:c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546506"
+checksum = "sha256:a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-x86_64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529322"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.linux-x64-musl"]
-checksum = "sha256:c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-linux-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546506"
+checksum = "sha256:a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-linux-x86_64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529322"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.macos-arm64"]
-checksum = "sha256:5c09f3213f8e40406abe048233d985eebef336d4a6a20021be47fadb6cf480a2"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-macos-arm64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546505"
+checksum = "sha256:9c04539bd0eb6306b07bb42431013ddc2099f3d3e2363449df11709008d61712"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-macos-arm64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529327"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.macos-x64"]
-checksum = "sha256:ffe9bb18b23d5ed1eae50237aecdbb523d016e96da0bd4e7aa432040acfc3fde"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-macos-x86_64"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546509"
+checksum = "sha256:a92fe0bfefe1d4aa5082c54ad051f1e9c8b5b21f0a9cfa475867ee1cd5882672"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-macos-x86_64"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529323"
 provenance = "github-attestations"
 
 [tools.hadolint."platforms.windows-x64"]
-checksum = "sha256:01d927294962b5387f9ead4f18679158452be4f17c765ad0bdffe5264b9c7b0a"
-url = "https://github.com/hadolint/hadolint/releases/download/v2.15.1/hadolint-windows-x86_64.exe"
-url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/496546508"
+checksum = "sha256:5a6143afe4def7cab2d0f7deb1038171ee16095c2a020df648fdb75d541301da"
+url = "https://github.com/hadolint/hadolint/releases/download/v2.16.1/hadolint-windows-x86_64.exe"
+url_api = "https://api.github.com/repos/hadolint/hadolint/releases/assets/845529332"
 provenance = "github-attestations"
 
 [[tools.java]]
@@ -402,44 +402,51 @@ checksum = "sha256:46897db80b6df8fad1f6cccce9e8514210bfd0181085dcd346f5c710a70a0
 url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.1%2B8/OpenJDK25U-jdk_x64_windows_hotspot_25.0.1_8.zip"
 
 [[tools.ktlint]]
-version = "1.8.0"
+version = "2.0.0"
 backend = "aqua:ktlint/ktlint"
-specifiers = ["1.8.0"]
+specifiers = ["2.0.0"]
 
 [tools.ktlint."platforms.linux-arm64"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.linux-arm64-musl"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.linux-x64"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.linux-x64-musl"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.macos-arm64"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.macos-x64"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.windows-x64"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [[tools.lychee]]
 version = "0.24.2"
@@ -515,58 +522,58 @@ checksum = "sha256:879421a4c4fc4c77a55c8e12ac1e1dadb3c4d4a52292d89d86a853468ba97
 url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-win-x64.zip"
 
 [[tools."npm:renovate"]]
-version = "45.15.1"
+version = "45.41.3"
 backend = "npm:renovate"
-specifiers = ["45.15.1"]
+specifiers = ["45.41.3"]
 
 [tools."npm:renovate".options]
 trust_policy_excludes = '["@yarnpkg/libzip@3.2.2"]'
 
 [[tools.rumdl]]
-version = "v0.3.10"
+version = "v0.4.2"
 backend = "aqua:rvben/rumdl"
-specifiers = ["v0.3.10"]
+specifiers = ["v0.4.2"]
 
 [tools.rumdl."platforms.linux-arm64"]
-checksum = "sha256:6a2024ebd2841034e311e6447196a1a669ba089f1949fd3ae444305edd4b66c7"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471375"
+checksum = "sha256:3e5ba8a7dca71787cb3e1154e13957bc115f07e2254c7b1f755ac0bf37216291"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681910"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-arm64-musl"]
-checksum = "sha256:94c1cd32b52a44a52346a21661bb869dd2386f226b37c50c4ec7f19dfe1d182c"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471386"
+checksum = "sha256:a38b39d67e650c1e8133df66a0eed2406a7ed441aec0cd12e4e1381ef8b4c810"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681781"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64"]
-checksum = "sha256:21d03418add1dee37337fab0efd956db6797454c28626978d104219b946616fd"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471374"
+checksum = "sha256:7aca5b15811abc34ce1a235d73b0936900a37dd09b639604f874f7d350610a92"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681790"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.linux-x64-musl"]
-checksum = "sha256:ecd0a42518ccf38943d5f80db6e866954b5bd64780d4651eda1a9c731ae6fdc8"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471384"
+checksum = "sha256:0e095a6c1f26f59fb9afbd5e330ace2fb6a389f8b04faa808d562d02bd95ea35"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681787"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-arm64"]
-checksum = "sha256:cc4980510625d9e676aa54608f0fdb3f50a157b7791cf4cef64994b11646bbe5"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471385"
+checksum = "sha256:955132f6a20e44fcfb1bac4b1ae53996e463b00679ee27fb752f4f70c70531b6"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681794"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.macos-x64"]
-checksum = "sha256:c454cfb398a05afd7485b6651040fbc92c1583b2a8c8f4f42b073aef7c4bc8f1"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471377"
+checksum = "sha256:d3791b32dfd07b471e38d2a560a520009e641e074adc84960ae999efba75093d"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681783"
 provenance = "github-attestations"
 
 [tools.rumdl."platforms.windows-x64"]
-checksum = "sha256:5b88f9c1b8e66d50886724862088b949fe02fe99369bdbed90baf0489b5734e0"
-url = "https://github.com/rvben/rumdl/releases/download/v0.3.10/rumdl-v0.3.10-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/809471393"
+checksum = "sha256:c11b9f638c954cdc8701276519f95d8eee8a753cfb243c824e108e14d3a4915c"
+url = "https://github.com/rvben/rumdl/releases/download/v0.4.2/rumdl-v0.4.2-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rvben/rumdl/releases/assets/864681795"
 provenance = "github-attestations"
 
 [[tools.shellcheck]]
