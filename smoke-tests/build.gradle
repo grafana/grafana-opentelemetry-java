@@ -17,7 +17,7 @@ dependencies {
   testImplementation("io.micrometer:micrometer-tracing-bridge-otel:1.8.1")
   testImplementation("io.opentelemetry:opentelemetry-exporter-otlp")
   testImplementation("ch.qos.logback:logback-classic:1.6.10")
-  testImplementation("org.awaitility:awaitility:4.4.0")
+  testImplementation("org.awaitility:awaitility:4.4.1")
 }
 
 tasks.test {
