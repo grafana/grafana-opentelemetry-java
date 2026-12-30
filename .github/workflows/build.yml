@@ -23,8 +23,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          version: v2026.12.11
-          sha256: 5096d3136955bbb50a224aae8eb98672f2063600883ecde30a6e707215745b11
+          version: v2026.12.20
+          sha256: 8136a942406dbe008a5766ee59b796b043ea309aa2836b21b6c0c31eb3fd1144
       - name: Build
         run: mise run build
         env:
